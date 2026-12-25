@@ -1,0 +1,49 @@
+project:
+  name: "Arabic & Multilingual Grounded Document QA Assistant"
+  version: "1.0.0"
+  strict_grounding: true
+
+paths:
+  raw_data_dir: "data/raw"
+  processed_dir: "data/processed"
+  eval_dir: "data/eval"
+  models_dir: "models"
+  bi_encoder_dir: "models/bi_encoder_finetuned"
+  abstention_gate_path: "models/abstention_gate.joblib"
+  index_dir: "models/faiss_index"
+
+chunking:
+  chunk_size_chars: 520
+  chunk_overlap_chars: 110
+  min_chunk_chars: 60
+
+models:
+  bi_encoder_base: "intfloat/multilingual-e5-small"
+  cross_encoder: "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+  # Optional SQuADv2 extractive span model (e.g. "timpal0l/mdeberta-v3-base-squad2");
+  # null uses fast CPU Cross-Encoder sentence-level verbatim extraction.
+  qa_reader: null
+  use_e5_prefixes: true
+  device: "cpu"
+  max_seq_length: 384
+
+retrieval:
+  bm25_top_k: 12
+  dense_top_k: 12
+  rrf_k: 60
+  rerank_top_k: 5
+  evidence_top_n: 3
+
+grounding:
+  abstention_threshold: 0.48
+  min_qa_score: 0.08
+  min_rerank_score: -1.85
+  refusal_message_ar: "عذراً، لم أتمكن من العثور على إجابة موثقة لهذا السؤال في الملفات المرفقة. لا يمكنني تقديم معلومات من خارج المصادر المعتمدة."
+  refusal_message_en: "Sorry, I could not find a verified answer to this question in the provided documents. I strictly answer from the source files without fabricating information."
+
+training:
+  epochs: 2
+  batch_size: 8
+  learning_rate: 2.0e-5
+  warmup_ratio: 0.1
+  random_seed: 42

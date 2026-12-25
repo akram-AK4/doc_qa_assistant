@@ -1,0 +1,29 @@
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+*.log
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Large model weights & binary indices (reproducible via scripts/download_models.py & Notebook 03)
+models/base_bi_encoder/
+models/base_cross_encoder/
+models/bi_encoder_finetuned/
+models/faiss_index/
+
+# Office temporary lock files
+~$*
+
+# User's personal uploaded documents (kept locally, not pushed to GitHub)
+data/raw/Digital_Dental_Radiography_Research.pptx
+data/raw/ملخص_الفصل_الخامس_شامل_RTL.pdf
+
+# OS artifacts
+.DS_Store
+Thumbs.db
